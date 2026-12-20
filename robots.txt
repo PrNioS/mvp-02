@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mvp-02.fitbatch-hq.workers.dev/sitemap.xml
