@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hourly to Salary &amp; Take-Home Pay Calculator (US 2026) — ClearCalc</title>
+  <meta name="description" content="Convert US hourly wage to annual, monthly, and biweekly take-home pay with 2026 federal tax, FICA, and state tax estimates." />
+  <link rel="canonical" href="https://mvp-02.fitbatch-hq.workers.dev/hourly-to-salary/" />
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"WebApplication","name":"ClearCalc — US Hourly to Salary Calculator","url":"https://mvp-02.fitbatch-hq.workers.dev/hourly-to-salary/","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is $28 an hour per year?","acceptedAnswer":{"@type":"Answer","text":"At 40 hours per week for 52 weeks (2,080 hours), $28/hour equals $58,240 gross annual salary before federal, FICA, and state taxes."}}]}
+    ]
+  }
+  </script>
+  <style>
+    :root{--bg:#f4f6fa;--card:#fff;--line:#e2e8f0;--text:#0f172a;--muted:#475569;--sub:#64748b;--brand:#0f766e;--soft:#f0fdfa}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);padding:16px 14px 48px;line-height:1.45}
+    .wrap{max-width:680px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .logo{font-size:21px;font-weight:800;text-decoration:none;color:var(--text)}.logo span{color:var(--brand)}
+    .lang{display:inline-flex;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px}
+    .lang button{border:0;background:transparent;color:var(--sub);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer}
+    .lang button.on{background:var(--text);color:#fff}
+    h1{font-size:20px;font-weight:800;margin:4px 0}
+    .desc{font-size:13px;color:var(--muted)}
+    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+    .nav a{text-decoration:none;font-size:12px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+    .nav a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .f{margin-bottom:11px}
+    .f label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+    .f input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+    .hero{background:var(--soft);border:1px solid #99f6e4;border-radius:14px;padding:14px;margin-bottom:10px}
+    .hl{font-size:12px;font-weight:700;color:#115e59}.hv{font-size:28px;font-weight:800;margin-top:2px}.hs{font-size:12px;color:var(--muted);margin-top:4px}
+    .sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .si{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px}
+    .sk{font-size:11px;color:var(--sub);font-weight:600}.sv{font-size:15px;font-weight:800;margin-top:2px}
+    .note{font-size:12px;color:var(--muted);margin-top:10px}
+    footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    footer a{color:var(--muted);text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="top">
+        <a class="logo" href="/">Clear<span>Calc</span></a>
+        <div class="lang"><button id="bEn" class="on" type="button">EN</button><button id="bKo" type="button">KO</button></div>
+      </div>
+      <h1 id="t_h1">US Hourly to Salary &amp; Take-Home Pay Calculator</h1>
+      <p id="t_desc" class="desc">Convert hourly wage to annual, monthly, and biweekly net pay with federal, FICA, and state tax estimates.</p>
+      <nav class="nav">
+        <a href="/">All Tools</a>
+        <a class="on" href="/hourly-to-salary/">Hourly → Salary</a>
+        <a href="/1099-tax-calculator/">1099 Tax</a>
+        <a href="/mortgage-extra-payment/">Mortgage Extra</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <div class="g2">
+        <div class="f"><label for="s_rate" id="t_r">Hourly Wage ($)</label><input id="s_rate" type="number" step="0.5" value="28" inputmode="decimal" /></div>
+        <div class="f"><label for="s_hrs" id="t_h">Hours / Week</label><input id="s_hrs" type="number" value="40" inputmode="numeric" /></div>
+      </div>
+      <div class="g2">
+        <div class="f"><label for="s_wks" id="t_w">Paid Weeks / Year</label><input id="s_wks" type="number" value="52" inputmode="numeric" /></div>
+        <div class="f"><label for="s_st" id="t_s">State Tax (%)</label><input id="s_st" type="number" step="0.1" value="5" inputmode="decimal" /></div>
+      </div>
+      <div class="hero">
+        <div class="hl" id="t_hero">Estimated Annual Take-Home</div>
+        <div class="hv" id="s_net">$0</div>
+        <div class="hs" id="s_gross">Gross Annual: $0</div>
+      </div>
+      <div class="sg">
+        <div class="si"><div class="sk" id="t_mo">Monthly Net</div><div class="sv" id="s_mo">$0</div></div>
+        <div class="si"><div class="sk" id="t_bw">Biweekly Net</div><div class="sv" id="s_bw">$0</div></div>
+        <div class="si"><div class="sk" id="t_tx">Federal + State</div><div class="sv" id="s_tax">$0</div></div>
+        <div class="si"><div class="sk" id="t_fi">FICA Tax</div><div class="sv" id="s_fica">$0</div></div>
+      </div>
+      <div class="note" id="t_note">Based on US Single filer ($15,000 standard deduction), 6.2% Social Security, and 1.45% Medicare.</div>
+    </section>
+
+    <footer>ClearCalc · <a href="/">Home</a> · <a href="/llms.txt">llms.txt</a></footer>
+  </div>
+  <script>
+    const $=id=>document.getElementById(id), usd=n=>"$"+Math.round(n).toLocaleString("en-US");
+    let lang="en";
+    function fed(t){if(t<=0)return 0;const b=[[11925,.1],[48475,.12],[103350,.22],[197300,.24],[250525,.32],[626350,.35],[1e12,.37]];let x=0,p=0;for(const[c,r]of b){if(t>p){x+=(Math.min(t,c)-p)*r;p=c;}}return x;}
+    function run(){
+      const g=(+$("s_rate").value||0)*(+$("s_hrs").value\vert{}\vert{}0)*(+$("s_wks").value||0);
+      const fi=Math.min(g,176100)*.062+g*.0145, inc=fed(Math.max(0,g-15000))+g*((+$("s_st").value||0)/100), net=Math.max(0,g-fi-inc);
+      $("s_net").textContent=usd(net); $("s_gross").textContent=(lang==="ko"?"세전 연봉: ":"Gross Annual: ")+usd(g);
+      $("s_mo").textContent=usd(net/12); $("s_bw").textContent=usd(net/26); $("s_tax").textContent=usd(inc); $("s_fica").textContent=usd(fi);
+    }
+    ["s_rate","s_hrs","s_wks","s_st"].forEach(i=>$(i).oninput=run);
+    const T={
+      en:{h1:"US Hourly to Salary & Take-Home Pay Calculator",desc:"Convert hourly wage to annual, monthly, and biweekly net pay with federal, FICA, and state tax estimates.",r:"Hourly Wage ($)",h:"Hours / Week",w:"Paid Weeks / Year",s:"State Tax (%)",hero:"Estimated Annual Take-Home",mo:"Monthly Net",bw:"Biweekly Net",tx:"Federal + State",fi:"FICA Tax",note:"Based on US Single filer ($15,000 standard deduction), 6.2% Social Security, and 1.45% Medicare."},
+      ko:{h1:"미국 시급 → 연봉 · 실수령액 계산기",desc:"시급을 세전 연봉과 연방세·FICA·주세를 제외한 실수령액으로 즉시 환산합니다.",r:"시급 ($)",h:"주당 근무시간",w:"연간 유급 주수",s:"주 소득세 (%)",hero:"예상 연간 실수령액",mo:"월 실수령",bw:"격주 실수령",tx:"연방세 + 주세",fi:"FICA 세금",note:"미국 독신 표준공제($15,000), 사회보장세 6.2%, 메디케어 1.45% 기준입니다."}
+    };
+    function setL(l){lang=l;$("bEn").classList.toggle("on",l==="en");$("bKo").classList.toggle("on",l==="ko");Object.entries(T[l]).forEach(([k,v])=>$("t_"+k).textContent=v);run();}
+    $("bEn").onclick=()=>setL("en"); $("bKo").onclick=()=>setL("ko"); setL("en");
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b3170fc2ffe849a2916cd4922052f6fb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
