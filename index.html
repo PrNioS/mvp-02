@@ -31,6 +31,9 @@
     .lang button.on{background:var(--text);color:#fff}
     .desc{font-size:13px;color:var(--muted)}
     .trust{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:#047857;background:#ecfdf5;padding:5px 10px;border-radius:8px}
+    .nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .nav a{text-decoration:none;font-size:12px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+    .nav a.on{background:var(--soft);border-color:#99f6e4;color:var(--brand)}
     .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
     .tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:12px;padding:10px 6px;font-size:12px;font-weight:700;cursor:pointer}
     .tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
@@ -58,7 +61,7 @@
   <div class="wrap">
     <header>
       <div class="top">
-        <div><span class="logo">Clear<span>Calc</span></span><span class="ver">v0.1</span></div>
+        <div><span class="logo">Clear<span>Calc</span></span><span class="ver">v0.2</span></div>
         <div class="lang">
           <button id="bEn" class="on" type="button">EN</button>
           <button id="bKo" type="button">KO</button>
@@ -66,6 +69,12 @@
       </div>
       <p id="t_desc" class="desc">Fast US paycheck, 1099 freelance tax, and mortgage extra payment calculators.</p>
       <div id="t_trust" class="trust">● 100% browser calculation · Zero data stored</div>
+      <nav class="nav" aria-label="Calculator pages">
+        <a class="on" href="/">All Tools</a>
+        <a href="/hourly-to-salary/">Hourly → Salary</a>
+        <a href="/1099-tax-calculator/">1099 Tax</a>
+        <a href="/mortgage-extra-payment/">Mortgage Extra</a>
+      </nav>
     </header>
 
     <nav class="tabs">
@@ -141,7 +150,7 @@
       </div>
     </section>
 
-    <footer>ClearCalc v0.1 · <a href="/llms.txt">llms.txt</a> · Local-first US calculators</footer>
+    <footer>ClearCalc v0.2 · <a href="/llms.txt">llms.txt</a> · Local-first US calculators</footer>
   </div>
 
   <script>
