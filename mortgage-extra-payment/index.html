@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortgage Extra Payment Calculator (Interest Saved) — ClearCalc</title>
+  <meta name="description" content="See how much total interest and how many years you can shave off your US mortgage by adding an extra monthly principal payment." />
+  <link rel="canonical" href="https://mvp-02.fitbatch-hq.workers.dev/mortgage-extra-payment/" />
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"WebApplication","name":"ClearCalc — Mortgage Extra Payment Calculator","url":"https://mvp-02.fitbatch-hq.workers.dev/mortgage-extra-payment/","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does paying an extra $300 a month save on a mortgage?","acceptedAnswer":{"@type":"Answer","text":"On a $400,000 30-year mortgage at 6.5%, paying an extra $300/month toward principal can save over $120,000 in interest and cut more than 6 years off your loan."}}]}
+    ]
+  }
+  </script>
+  <style>
+    :root{--bg:#f4f6fa;--card:#fff;--line:#e2e8f0;--text:#0f172a;--muted:#475569;--sub:#64748b;--brand:#0f766e;--soft:#f0fdfa}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);padding:16px 14px 48px;line-height:1.45}
+    .wrap{max-width:680px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .logo{font-size:21px;font-weight:800;text-decoration:none;color:var(--text)}.logo span{color:var(--brand)}
+    .lang{display:inline-flex;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px}
+    .lang button{border:0;background:transparent;color:var(--sub);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer}
+    .lang button.on{background:var(--text);color:#fff}
+    h1{font-size:20px;font-weight:800;margin:4px 0}
+    .desc{font-size:13px;color:var(--muted)}
+    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+    .nav a{text-decoration:none;font-size:12px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+    .nav a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .f{margin-bottom:11px}
+    .f label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+    .f input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+    .hero{background:var(--soft);border:1px solid #99f6e4;border-radius:14px;padding:14px;margin-bottom:10px}
+    .hl{font-size:12px;font-weight:700;color:#115e59}.hv{font-size:28px;font-weight:800;margin-top:2px}.hs{font-size:12px;color:var(--muted);margin-top:4px}
+    .sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .si{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px}
+    .sk{font-size:11px;color:var(--sub);font-weight:600}.sv{font-size:15px;font-weight:800;margin-top:2px}
+    .note{font-size:12px;color:var(--muted);margin-top:10px}
+    footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    footer a{color:var(--muted);text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="top">
+        <a class="logo" href="/">Clear<span>Calc</span></a>
+        <div class="lang"><button id="bEn" class="on" type="button">EN</button><button id="bKo" type="button">KO</button></div>
+      </div>
+      <h1 id="t_h1">Mortgage Extra Payment &amp; Payoff Calculator</h1>
+      <p id="t_desc" class="desc">See exact interest saved and years shaved off your mortgage with extra monthly principal payments.</p>
+      <nav class="nav">
+        <a href="/">All Tools</a>
+        <a href="/hourly-to-salary/">Hourly → Salary</a>
+        <a href="/1099-tax-calculator/">1099 Tax</a>
+        <a class="on" href="/mortgage-extra-payment/">Mortgage Extra</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <div class="g2">
+        <div class="f"><label for="m_loan" id="t_l">Loan Amount ($)</label><input id="m_loan" type="number" step="5000" value="400000" inputmode="numeric" /></div>
+        <div class="f"><label for="m_rate" id="t_r">Interest Rate (%)</label><input id="m_rate" type="number" step="0.125" value="6.5" inputmode="decimal" /></div>
+      </div>
+      <div class="g2">
+        <div class="f"><label for="m_yrs" id="t_y">Loan Term (Years)</label><input id="m_yrs" type="number" value="30" inputmode="numeric" /></div>
+        <div class="f"><label for="m_ext" id="t_e">Extra Monthly ($)</label><input id="m_ext" type="number" step="50" value="300" inputmode="numeric" /></div>
+      </div>
+      <div class="hero">
+        <div class="hl" id="t_hero">Total Interest Saved</div>
+        <div class="hv" id="m_sav">$0</div>
+        <div class="hs" id="m_sub">Payoff reduced by 0 yrs 0 mos</div>
+      </div>
+      <div class="sg">
+        <div class="si"><div class="sk" id="t_bp">Base Monthly (P&amp;I)</div><div class="sv" id="m_base">$0</div></div>
+        <div class="si"><div class="sk" id="t_np">New Monthly</div><div class="sv" id="m_new">$0</div></div>
+        <div class="si"><div class="sk" id="t_bi">Original Interest</div><div class="sv" id="m_bi">$0</div></div>
+        <div class="si"><div class="sk" id="t_ni">New Interest</div><div class="sv" id="m_ni">$0</div></div>
+      </div>
+      <div class="note" id="t_note">Calculates Principal &amp; Interest (P&amp;I) only. Property tax, HOA, and insurance are excluded.</div>
+    </section>
+
+    <footer>ClearCalc · <a href="/">Home</a> · <a href="/llms.txt">llms.txt</a></footer>
+  </div>
+  <script>
+    const $=id=>document.getElementById(id), usd=n=>"$"+Math.round(n).toLocaleString("en-US");
+    let lang="en";
+    function run(){
+      const P=+$("m_loan").value||0, r=((+$("m_rate").value||0)/100)/12, n=(+$("m_yrs").value||30)*12, ex=+$("m_ext").value||0;
+      const bp=r>0?P*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1):P/n, bi=Math.max(0,bp*n-P);
+      let bal=P, m=0, ni=0;
+      while(bal>.01&&m<n+12){const intr=bal*r, pr=Math.min(bal,bp+ex-intr); if(pr<=0)break; bal-=pr; ni+=intr; m++;}
+      const sm=Math.max(0,n-m);
+      $("m_sav").textContent=usd(Math.max(0,bi-ni));
+      $("m_sub").textContent=lang==="ko"?`상환 기간 단축: ${Math.floor(sm/12)}년 ${sm%12}개월`:`Payoff reduced by ${Math.floor(sm/12)} yrs ${sm%12} mos`;
+      $("m_base").textContent=usd(bp); $("m_new").textContent=usd(bp+ex); $("m_bi").textContent=usd(bi); $("m_ni").textContent=usd(ni);
+    }
+    ["m_loan","m_rate","m_yrs","m_ext"].forEach(i=>$(i).oninput=run);
+    const T={
+      en:{h1:"Mortgage Extra Payment & Payoff Calculator",desc:"See exact interest saved and years shaved off your mortgage with extra monthly principal payments.",l:"Loan Amount ($)",r:"Interest Rate (%)",y:"Loan Term (Years)",e:"Extra Monthly ($)",hero:"Total Interest Saved",bp:"Base Monthly (P&I)",np:"New Monthly",bi:"Original Interest",ni:"New Interest",note:"Calculates Principal & Interest (P&I) only. Property tax, HOA, and insurance are excluded."},
+      ko:{h1:"미국 모기지 추가상환 · 이자 절약 계산기",desc:"매달 원금을 추가로 상환할 때 절약되는 총 이자와 단축 기간을 즉시 계산합니다.",l:"대출 원금 ($)",r:"연 이자율 (%)",y:"대출 기간 (년)",e:"매달 추가 상환 ($)",hero:"절약되는 총 이자",bp:"기존 월 상환액",np:"추가 포함 월 상환",bi:"기존 총 이자",ni:"단축 후 총 이자",note:"원리금(P&I) 기준이며 재산세, HOA, 주택보험은 제외됩니다."}
+    };
+    function setL(l){lang=l;$("bEn").classList.toggle("on",l==="en");$("bKo").classList.toggle("on",l==="ko");Object.entries(T[l]).forEach(([k,v])=>$("t_"+k).textContent=v);run();}
+    $("bEn").onclick=()=>setL("en"); $("bKo").onclick=()=>setL("ko"); setL("en");
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b3170fc2ffe849a2916cd4922052f6fb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
