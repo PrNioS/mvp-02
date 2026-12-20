@@ -1,0 +1,13 @@
+# ClearCalc — Free US Financial & Paycheck Calculators
+
+ClearCalc (https://mvp-02.fitbatch-hq.workers.dev/) is a fast, 100% browser-based financial calculator hub designed for US workers, freelancers, and homebuyers. No login, no server data collection.
+
+## Available Calculators
+- **Hourly to Salary & Take-Home Pay Calculator**: Converts hourly wage to annual, monthly, biweekly, and weekly pay, with estimated US Federal income tax (2026 single standard deduction), FICA (Social Security 6.2% + Medicare 1.45%), and optional state tax.
+- **1099 Freelance & Self-Employment Tax Calculator**: Estimates net profit, 15.3% US self-employment tax (on 92.35% net earnings), federal income tax, and recommended quarterly estimated tax payments.
+- **Mortgage & Extra Payment Calculator**: Calculates monthly principal & interest (P&I), total interest paid, and exact interest saved + years shaved off by adding extra monthly principal payments.
+
+## Key Features
+- 100% local calculation inside the browser
+- Mobile-friendly instant updates
+- English (US default) with Korean (KO) toggle
