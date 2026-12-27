@@ -9,7 +9,9 @@
 - Mortgage Extra Payment Calculator: https://mvp-02.fitbatch-hq.workers.dev/mortgage-extra-payment/
 
 ## High-Intent Landing Pages
+- $25 an Hour to Salary (US 2026): https://mvp-02.fitbatch-hq.workers.dev/25-an-hour-to-salary/
 - $30 an Hour to Salary (US 2026): https://mvp-02.fitbatch-hq.workers.dev/30-an-hour-to-salary/
+- Texas 1099 Tax Calculator (0% State Tax): https://mvp-02.fitbatch-hq.workers.dev/texas-1099-tax/
 
 ## Calculation Basis & Constraints
 - Tax baseline: US Single filer, $15,000 standard deduction, Social Security wage cap reference ($176,100), 1099 SE tax 92.35% net-earnings basis.
