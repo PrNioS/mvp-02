@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Texas 1099 Tax Calculator (0% State Tax, 2026) — ClearCalc</title>
+  <meta name="description" content="Estimate Texas 1099 freelance and self-employment taxes with 0% state income tax. Calculate quarterly IRS payments, SE tax, and net take-home." />
+  <link rel="canonical" href="https://mvp-02.fitbatch-hq.workers.dev/texas-1099-tax/" />
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"WebApplication","name":"ClearCalc — Texas 1099 Tax Calculator","url":"https://mvp-02.fitbatch-hq.workers.dev/texas-1099-tax/","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Texas have a state income tax for 1099 contractors?","acceptedAnswer":{"@type":"Answer","text":"No. Texas has 0% personal state income tax, so 1099 freelancers generally owe federal income tax and self-employment tax (15.3% on 92.35% of net profit)."}}]}
+    ]
+  }
+  </script>
+  <style>
+    :root{--bg:#f4f6fa;--card:#fff;--line:#e2e8f0;--text:#0f172a;--muted:#475569;--sub:#64748b;--brand:#0f766e;--soft:#f0fdfa}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);padding:16px 14px 48px;line-height:1.45}
+    .wrap{max-width:680px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .logo{font-size:21px;font-weight:800;text-decoration:none;color:var(--text)}.logo span{color:var(--brand)}
+    .lang{display:inline-flex;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px}
+    .lang button{border:0;background:transparent;color:var(--sub);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer}
+    .lang button.on{background:var(--text);color:#fff}
+    h1{font-size:20px;font-weight:800;margin:4px 0}
+    .desc{font-size:13px;color:var(--muted)}
+    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+    .nav a{text-decoration:none;font-size:12px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+    .nav a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .f{margin-bottom:11px}
+    .f label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+    .f input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+    .hero{background:var(--soft);border:1px solid #99f6e4;border-radius:14px;padding:14px;margin-bottom:10px}
+    .hl{font-size:12px;font-weight:700;color:#115e59}.hv{font-size:28px;font-weight:800;margin-top:2px}.hs{font-size:12px;color:var(--muted);margin-top:4px}
+    .sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .si{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px}
+    .sk{font-size:11px;color:var(--sub);font-weight:600}.sv{font-size:15px;font-weight:800;margin-top:2px}
+    .note{font-size:12px;color:var(--muted);margin-top:10px}
+    footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    footer a{color:var(--muted);text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="top">
+        <a class="logo" href="/">Clear<span>Calc</span></a>
+        <div class="lang"><button id="bEn" class="on" type="button">EN</button><button id="bKo" type="button">KO</button></div>
+      </div>
+      <h1 id="t_h1">Texas 1099 Tax Calculator (0% State Tax)</h1>
+      <p id="t_desc" class="desc">Texas has 0% personal state income tax. Estimate federal income tax, self-employment tax, and quarterly payments.</p>
+      <nav class="nav">
+        <a href="/">All Tools</a>
+        <a href="/hourly-to-salary/">Hourly → Salary</a>
+        <a href="/25-an-hour-to-salary/">$25/hr</a>
+        <a href="/30-an-hour-to-salary/">$30/hr</a>
+        <a href="/1099-tax-calculator/">1099 Tax</a>
+        <a class="on" href="/texas-1099-tax/">TX 1099</a>
+        <a href="/mortgage-extra-payment/">Mortgage Extra</a>
+      </nav>
+    </header>
+    <section class="card">
+      <div class="g2">
+        <div class="f"><label for="f_inc">Annual 1099 Income ($)</label><input id="f_inc" type="number" step="500" value="85000" inputmode="numeric" /></div>
+        <div class="f"><label for="f_exp">Business Expenses ($)</label><input id="f_exp" type="number" step="500" value="12000" inputmode="numeric" /></div>
+      </div>
+      <div class="f"><label for="f_st">State Tax (%) — Texas = 0%</label><input id="f_st" type="number" step="0.1" value="0" inputmode="decimal" /></div>
+      <div class="hero">
+        <div class="hl">Recommended Quarterly Payment (4×/yr)</div>
+        <div class="hv" id="f_q">$0</div>
+        <div class="hs" id="f_sub">Total Annual Tax: $0</div>
+      </div>
+      <div class="sg">
+        <div class="si"><div class="sk">Net Profit</div><div class="sv" id="f_net">$0</div></div>
+        <div class="si"><div class="sk">After-Tax Keep</div><div class="sv" id="f_keep">$0</div></div>
+        <div class="si"><div class="sk">SE Tax (15.3%)</div><div class="sv" id="f_se">$0</div></div>
+        <div class="si"><div class="sk">Federal Income Tax</div><div class="sv" id="f_tax">$0</div></div>
+      </div>
+      <div class="note">Single filer estimate ($15,000 standard deduction). Compare with <a href="/1099-tax-calculator/">general 1099 tax calculator</a>.</div>
+    </section>
+    <footer>ClearCalc · <a href="/">Home</a> · <a href="/llms.txt">llms.txt</a></footer>
+  </div>
+  <script>
+    const $=id=>document.getElementById(id), usd=n=>"$"+Math.round(n).toLocaleString("en-US");
+    let lang="en";
+    function fed(t){if(t<=0)return 0;const b=[[11925,.1],[48475,.12],[103350,.22],[197300,.24],[250525,.32],[626350,.35],[1e12,.37]];let x=0,p=0;for(const[c,r]of b){if(t>p){x+=(Math.min(t,c)-p)*r;p=c;}}return x;}
+    function run(){
+      const np=Math.max(0,(+$("f_inc").value||0)-(+$("f_exp").value||0));
+      const seB=np*.9235, se=Math.min(seB,176100)*.124+seB*.029;
+      const inc=fed(Math.max(0,np-se*.5-15000))+np*((+$("f_st").value||0)/100);
+      const tot=se+inc, eff=np>0?(tot/np*100).toFixed(1):"0.0";
+      $("f_q").textContent=usd(tot/4);
+      $("f_sub").textContent=lang==="ko"?`연간 예상 세금: ${usd(tot)} (실효 ${eff}%)`:`Total Annual Tax: ${usd(tot)} (Effective: ${eff}%)`;
+      $("f_net").textContent=usd(np); $("f_keep").textContent=usd(Math.max(0,np-tot));
+      $("f_se").textContent=usd(se); $("f_tax").textContent=usd(inc);
+    }
+    ["f_inc","f_exp","f_st"].forEach(i=>$(i).oninput=run);
+    $("bEn").onclick=()=>{lang="en";$("bEn").classList.add("on");$("bKo").classList.remove("on");$("t_h1").textContent="Texas 1099 Tax Calculator (0% State Tax)";run();};
+    $("bKo").onclick=()=>{lang="ko";$("bKo").classList.add("on");$("bEn").classList.remove("on");$("t_h1").textContent="텍사스 1099 프리랜서 세금 계산기 (주세 0%)";run();};
+    run();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b3170fc2ffe849a2916cd4922052f6fb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
