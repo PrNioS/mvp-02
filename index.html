@@ -51,6 +51,11 @@
     .si{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px}
     .sk{font-size:11px;color:var(--sub);font-weight:600}
     .sv{font-size:15px;font-weight:800;margin-top:2px}
+    .actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .copy-btn{border:1px solid #0f766e;background:#fff;color:var(--brand);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}
+    .copy-btn:active{background:var(--soft)}
+    .cross{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .cross a{color:var(--brand);font-weight:800;text-decoration:none}
     .note{font-size:11.5px;color:var(--sub);margin-top:10px}
     footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
     footer a{color:var(--muted);text-decoration:none;font-weight:600}
@@ -61,7 +66,7 @@
   <div class="wrap">
     <header>
       <div class="top">
-        <div><span class="logo">Clear<span>Calc</span></span><span class="ver">v0.2</span></div>
+        <div><span class="logo">Clear<span>Calc</span></span><span class="ver">v0.3</span></div>
         <div class="lang">
           <button id="bEn" class="on" type="button">EN</button>
           <button id="bKo" type="button">KO</button>
@@ -72,6 +77,7 @@
       <nav class="nav" aria-label="Calculator pages">
         <a class="on" href="/">All Tools</a>
         <a href="/hourly-to-salary/">Hourly → Salary</a>
+        <a href="/30-an-hour-to-salary/">$30/hr</a>
         <a href="/1099-tax-calculator/">1099 Tax</a>
         <a href="/mortgage-extra-payment/">Mortgage Extra</a>
       </nav>
@@ -104,7 +110,10 @@
         <div class="si"><div class="sk" id="t_sTax">Federal + State</div><div class="sv" id="s_tax">$0</div></div>
         <div class="si"><div class="sk" id="t_sFica">FICA Tax</div><div class="sv" id="s_fica">$0</div></div>
       </div>
-      <div class="note" id="t_sNote">US Single filer estimate ($15,000 standard deduction). For planning only.</div>
+      <div class="actions">
+        <span class="note" id="t_sNote">US Single filer estimate ($15,000 standard deduction). For planning only.</span>
+        <button class="copy-btn" type="button" data-copy="s">Copy Summary</button>
+      </div>
     </section>
 
     <section id="p_f" class="card hide">
@@ -124,6 +133,10 @@
         <div class="si"><div class="sk" id="t_fKeep">After-Tax Keep</div><div class="sv" id="f_keep">$0</div></div>
         <div class="si"><div class="sk" id="t_fSe">SE Tax (15.3%)</div><div class="sv" id="f_se">$0</div></div>
         <div class="si"><div class="sk" id="t_fTax">Federal + State</div><div class="sv" id="f_tax">$0</div></div>
+      </div>
+      <div class="actions">
+        <span class="note">92.35% SE base + 50% SE deduction estimate.</span>
+        <button class="copy-btn" type="button" data-copy="f">Copy Summary</button>
       </div>
     </section>
 
@@ -148,9 +161,18 @@
         <div class="si"><div class="sk" id="t_mBi">Original Interest</div><div class="sv" id="m_bi">$0</div></div>
         <div class="si"><div class="sk" id="t_mNi">New Interest</div><div class="sv" id="m_ni">$0</div></div>
       </div>
+      <div class="actions">
+        <span class="note">Principal &amp; Interest (P&amp;I) only.</span>
+        <button class="copy-btn" type="button" data-copy="m">Copy Summary</button>
+      </div>
     </section>
 
-    <footer>ClearCalc v0.2 · <a href="/llms.txt">llms.txt</a> · Local-first US calculators</footer>
+    <div class="cross">
+      <span id="t_cross">Selling on Etsy or Shopify? Batch-resize listing photos locally.</span>
+      <a href="https://mvp-01.fitbatch-hq.workers.dev/" target="_blank" rel="noopener">Open FitBatch →</a>
+    </div>
+
+    <footer>ClearCalc v0.3 · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></footer>
   </div>
 
   <script>
@@ -218,18 +240,32 @@
       ["s","f","m"].forEach(k=>$("p_"+k).classList.toggle("hide",k!==b.dataset.t));
     });
 
+    document.querySelectorAll(".copy-btn").forEach(btn=>btn.onclick=async()=>{
+      const k=btn.dataset.copy;
+      const txt=k==="s"
+        ?`ClearCalc Hourly→Salary: ${$("s_gross").textContent}, Net ${$("s_net").textContent}/yr (${$("s_mo").textContent}/mo) - https://mvp-02.fitbatch-hq.workers.dev/hourly-to-salary/`
+        :k==="f"
+        ?`ClearCalc 1099 Tax: Quarterly ${$("f_q").textContent}, ${$("f_sub").textContent} - https://mvp-02.fitbatch-hq.workers.dev/1099-tax-calculator/`
+        :`ClearCalc Mortgage Extra: Saved ${$("m_sav").textContent}, ${$("m_sub").textContent} - https://mvp-02.fitbatch-hq.workers.dev/mortgage-extra-payment/`;
+      try{await navigator.clipboard.writeText(txt);}catch(e){}
+      const prev=btn.textContent;
+      btn.textContent=lang==="ko"?"복사됨":"Copied!";
+      setTimeout(()=>btn.textContent=prev,1400);
+    });
+
     ["s_rate","s_hrs","s_wks","s_st"].forEach(id=>$(id).oninput=calcS);
     ["f_inc","f_exp","f_st"].forEach(id=>$(id).oninput=calcF);
     ["m_loan","m_rate","m_yrs","m_ext"].forEach(id=>$(id).oninput=calcM);
 
     const T={
-      en:{desc:"Fast US paycheck, 1099 freelance tax, and mortgage extra payment calculators.",trust:"● 100% browser calculation · Zero data stored",tabS:"Hourly → Salary",tabF:"1099 Tax",tabM:"Mortgage Extra",sTitle:"Hourly to Salary & Take-Home Pay",sRate:"Hourly Wage ($)",sHrs:"Hours / Week",sWks:"Paid Weeks / Year",sSt:"State Tax (%)",sHero:"Estimated Annual Take-Home",sMo:"Monthly Net",sBw:"Biweekly Net",sTax:"Federal + State",sFica:"FICA Tax",sNote:"US Single filer estimate ($15,000 standard deduction). For planning only.",fTitle:"1099 Freelance Tax Estimator",fInc:"Annual 1099 Income ($)",fExp:"Business Expenses ($)",fSt:"State Tax (%)",fHero:"Recommended Quarterly Payment (4×/yr)",fNet:"Net Profit",fKeep:"After-Tax Keep",fSe:"SE Tax (15.3%)",fTax:"Federal + State",mTitle:"Mortgage Extra Payment Calculator",mLoan:"Loan Amount ($)",mRate:"Interest Rate (%)",mYrs:"Loan Term (Years)",mExt:"Extra Monthly ($)",mHero:"Total Interest Saved",mBase:"Base Monthly (P&I)",mNew:"New Monthly",mBi:"Original Interest",mNi:"New Interest"},
-      ko:{desc:"미국 시급→연봉 실수령액, 1099 프리랜서 세금, 모기지 조기상환 계산기입니다.",trust:"● 100% 브라우저 계산 · 데이터 저장 없음",tabS:"시급 → 연봉",tabF:"1099 세금",tabM:"모기지 추가상환",sTitle:"미국 시급 → 연봉 · 실수령액",sRate:"시급 ($)",sHrs:"주당 근무시간",sWks:"연간 유급 주수",sSt:"주 소득세 (%)",sHero:"예상 연간 실수령액",sMo:"월 실수령",sBw:"격주 실수령",sTax:"연방세 + 주세",sFica:"FICA 세금",sNote:"미국 독신 표준공제($15,000) 기준 예상치입니다.",fTitle:"미국 1099 프리랜서 세금 계산기",fInc:"연간 1099 총수입 ($)",fExp:"사업 경비 ($)",fSt:"주 소득세 (%)",fHero:"분기별 권장 예납액 (연 4회)",fNet:"순수익",fKeep:"세후 실수령",fSe:"자영업세 (15.3%)",fTax:"연방세 + 주세",mTitle:"미국 모기지 추가상환 계산기",mLoan:"대출 원금 ($)",mRate:"연 이자율 (%)",mYrs:"대출 기간 (년)",mExt:"매달 추가 상환 ($)",mHero:"절약되는 총 이자",mBase:"기존 월 상환액",mNew:"추가 포함 월 상환",mBi:"기존 총 이자",mNi:"단축 후 총 이자"}
+      en:{desc:"Fast US paycheck, 1099 freelance tax, and mortgage extra payment calculators.",trust:"● 100% browser calculation · Zero data stored",tabS:"Hourly → Salary",tabF:"1099 Tax",tabM:"Mortgage Extra",sTitle:"Hourly to Salary & Take-Home Pay",sRate:"Hourly Wage ($)",sHrs:"Hours / Week",sWks:"Paid Weeks / Year",sSt:"State Tax (%)",sHero:"Estimated Annual Take-Home",sMo:"Monthly Net",sBw:"Biweekly Net",sTax:"Federal + State",sFica:"FICA Tax",sNote:"US Single filer estimate ($15,000 standard deduction). For planning only.",fTitle:"1099 Freelance Tax Estimator",fInc:"Annual 1099 Income ($)",fExp:"Business Expenses ($)",fSt:"State Tax (%)",fHero:"Recommended Quarterly Payment (4×/yr)",fNet:"Net Profit",fKeep:"After-Tax Keep",fSe:"SE Tax (15.3%)",fTax:"Federal + State",mTitle:"Mortgage Extra Payment Calculator",mLoan:"Loan Amount ($)",mRate:"Interest Rate (%)",mYrs:"Loan Term (Years)",mExt:"Extra Monthly ($)",mHero:"Total Interest Saved",mBase:"Base Monthly (P&I)",mNew:"New Monthly",mBi:"Original Interest",mNi:"New Interest",cross:"Selling on Etsy or Shopify? Batch-resize listing photos locally."},
+      ko:{desc:"미국 시급→연봉 실수령액, 1099 프리랜서 세금, 모기지 조기상환 계산기입니다.",trust:"● 100% 브라우저 계산 · 데이터 저장 없음",tabS:"시급 → 연봉",tabF:"1099 세금",tabM:"모기지 추가상환",sTitle:"미국 시급 → 연봉 · 실수령액",sRate:"시급 ($)",sHrs:"주당 근무시간",sWks:"연간 유급 주수",sSt:"주 소득세 (%)",sHero:"예상 연간 실수령액",sMo:"월 실수령",sBw:"격주 실수령",sTax:"연방세 + 주세",sFica:"FICA 세금",sNote:"미국 독신 표준공제($15,000) 기준 예상치입니다.",fTitle:"미국 1099 프리랜서 세금 계산기",fInc:"연간 1099 총수입 ($)",fExp:"사업 경비 ($)",fSt:"주 소득세 (%)",fHero:"분기별 권장 예납액 (연 4회)",fNet:"순수익",fKeep:"세후 실수령",fSe:"자영업세 (15.3%)",fTax:"연방세 + 주세",mTitle:"미국 모기지 추가상환 계산기",mLoan:"대출 원금 ($)",mRate:"연 이자율 (%)",mYrs:"대출 기간 (년)",mExt:"매달 추가 상환 ($)",mHero:"절약되는 총 이자",mBase:"기존 월 상환액",mNew:"추가 포함 월 상환",mBi:"기존 총 이자",mNi:"단축 후 총 이자",cross:"Etsy·Shopify 셀러라면 상품 사진도 브라우저에서 바로 일괄 리사이즈하세요."}
     };
 
     function setL(l){
       lang=l; $("bEn").classList.toggle("on",l==="en"); $("bKo").classList.toggle("on",l==="ko");
       Object.entries(T[l]).forEach(([k,v])=>{const e=$("t_"+k); if(e)e.textContent=v;});
+      document.querySelectorAll(".copy-btn").forEach(b=>b.textContent=l==="ko"?"결과 복사":"Copy Summary");
       calcS(); calcF(); calcM();
     }
     $("bEn").onclick=()=>setL("en");
